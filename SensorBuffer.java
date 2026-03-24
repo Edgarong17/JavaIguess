@@ -1,13 +1,16 @@
 package JavaIguess;
-// Sensor Buffer - identical structure to others
-public class SensorBuffer {
-    private Queue<Object> queue = new LinkedList<>();
+import java.util.Queue;
+import java.util.LinkedList;
 
-    public void enqueue(Object data) {
+// Reusable generic buffer with type parameter
+public class Buffer<T> {
+    private Queue<T> queue = new LinkedList<>();
+
+    public void enqueue(T data) {
         queue.add(data);
     }
 
-    public Object dequeue() {
+    public T dequeue() {
         return queue.poll();
     }
 
@@ -16,36 +19,12 @@ public class SensorBuffer {
     }
 }
 
-// Transaction Buffer - identical structure to SensorBuffer
-public class TransactionBuffer {
-    private Queue<Object> queue = new LinkedList<>();
-
-    public void enqueue(Object data) {
-        queue.add(data);
-    }
-
-    public Object dequeue() {
-        return queue.poll();
-    }
-
-    public boolean isEmpty() {
-        return queue.isEmpty();
-    }
+// Type-safe buffer instances for specific data types
+public class SensorBuffer extends Buffer<SensorTelemetry> {
 }
 
-// Log Buffer - identical structure to SensorBuffer and TransactionBuffer
-public class LogBuffer {
-    private Queue<Object> queue = new LinkedList<>();
+public class TransactionBuffer extends Buffer<FinancialTransaction> {
+}
 
-    public void enqueue(Object data) {
-        queue.add(data);
-    }
-
-    public Object dequeue() {
-        return queue.poll();
-    }
-
-    public boolean isEmpty() {
-        return queue.isEmpty();
-    }
+public class LogBuffer extends Buffer<UserLog> {
 }

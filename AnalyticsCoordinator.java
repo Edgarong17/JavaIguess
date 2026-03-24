@@ -1,4 +1,6 @@
 package JavaIguess;
+import java.util.List;
+
 // Central coordinator managing all repositories and processors
 public class AnalyticsCoordinator {
     private SensorRepository sensorRepo;
@@ -27,33 +29,33 @@ public class AnalyticsCoordinator {
         this.logBuffer = new LogBuffer();
     }
 
-    public void processSensorData(Object data) {
+    public void processSensorData(SensorTelemetry data) {
         sensorBuffer.enqueue(data);
         sensorProcessor.process(data);
         sensorRepo.save(data);
     }
 
-    public void processTransactionData(Object data) {
+    public void processTransactionData(FinancialTransaction data) {
         transactionBuffer.enqueue(data);
         transactionProcessor.process(data);
         transactionRepo.save(data);
     }
 
-    public void processLogData(Object data) {
+    public void processLogData(UserLog data) {
         logBuffer.enqueue(data);
         logProcessor.process(data);
         logRepo.save(data);
     }
 
-    public List<Object> retrieveAllSensors() {
+    public List<SensorTelemetry> retrieveAllSensors() {
         return sensorRepo.findAll();
     }
 
-    public List<Object> retrieveAllTransactions() {
+    public List<FinancialTransaction> retrieveAllTransactions() {
         return transactionRepo.findAll();
     }
 
-    public List<Object> retrieveAllLogs() {
+    public List<UserLog> retrieveAllLogs() {
         return logRepo.findAll();
     }
 }

@@ -1,90 +1,36 @@
 package JavaIguess;
-// Sensor Repository - identical structure to others
-public class SensorRepository {
-    private List<Object> sensors = new ArrayList<>();
+import java.util.List;
+import java.util.ArrayList;
+
+// Reusable generic repository with type parameter
+public class Repository<T extends DataModel> {
+    private List<T> items = new ArrayList<>();
     
-    public void save(Object data) {
-        if (data instanceof SensorTelemetry) {
-            sensors.add(data);
-            System.out.println("Sensor saved");
-        } else {
-            throw new IllegalArgumentException("Expected SensorTelemetry");
-        }
+    public void save(T data) {
+        items.add(data);
+        System.out.println(data.getClass().getSimpleName() + " saved");
     }
     
-    public Object findById(String id) {
-        for (Object sensor : sensors) {
-            if (sensor instanceof SensorTelemetry) {
-                SensorTelemetry s = (SensorTelemetry) sensor;
-                if (s.getId().equals(id)) {
-                    return s;
-                }
+    public T findById(String id) {
+        for (T item : items) {
+            if (item.getId().equals(id)) {
+                return item;
             }
         }
         return null;
     }
     
-    public List<Object> findAll() {
-        return new ArrayList<>(sensors);
+    public List<T> findAll() {
+        return new ArrayList<>(items);
     }
 }
 
-// Transaction Repository - identical structure to SensorRepository
-public class TransactionRepository {
-    private List<Object> transactions = new ArrayList<>();
-    
-    public void save(Object data) {
-        if (data instanceof FinancialTransaction) {
-            transactions.add(data);
-            System.out.println("Transaction saved");
-        } else {
-            throw new IllegalArgumentException("Expected FinancialTransaction");
-        }
-    }
-    
-    public Object findById(String id) {
-        for (Object transaction : transactions) {
-            if (transaction instanceof FinancialTransaction) {
-                FinancialTransaction t = (FinancialTransaction) transaction;
-                if (t.getId().equals(id)) {
-                    return t;
-                }
-            }
-        }
-        return null;
-    }
-    
-    public List<Object> findAll() {
-        return new ArrayList<>(transactions);
-    }
+// Type-safe repository instances for specific data types
+public class SensorRepository extends Repository<SensorTelemetry> {
 }
 
-// Log Repository - identical structure to SensorRepository and TransactionRepository
-public class LogRepository {
-    private List<Object> logs = new ArrayList<>();
-    
-    public void save(Object data) {
-        if (data instanceof UserLog) {
-            logs.add(data);
-            System.out.println("Log saved");
-        } else {
-            throw new IllegalArgumentException("Expected UserLog");
-        }
-    }
-    
-    public Object findById(String id) {
-        for (Object log : logs) {
-            if (log instanceof UserLog) {
-                UserLog l = (UserLog) log;
-                if (l.getId().equals(id)) {
-                    return l;
-                }
-            }
-        }
-        return null;
-    }
-    
-    public List<Object> findAll() {
-        return new ArrayList<>(logs);
-    }
+public class TransactionRepository extends Repository<FinancialTransaction> {
+}
+
+public class LogRepository extends Repository<UserLog> {
 }

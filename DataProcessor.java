@@ -1,50 +1,35 @@
 package JavaIguess;
-// Generic processor interface (uses Object - the problem!)
-public interface DataProcessor {
-    void process(Object data);
+// Generic processor interface with type parameter
+public interface DataProcessor<T extends DataModel> {
+    void process(T data);
 }
 
-// Sensor Processor - requires casting
-public class SensorProcessor implements DataProcessor {
+// Sensor Processor - type-safe, no casting needed
+public class SensorProcessor implements DataProcessor<SensorTelemetry> {
     @Override
-    public void process(Object data) {
-        if (data instanceof SensorTelemetry) {
-            SensorTelemetry sensor = (SensorTelemetry) data;
-            System.out.println("Processing sensor: " + sensor.getSensorId() +
-                    " Temp: " + sensor.getTemperature());
-            // Perform analytics on sensor data
-        } else {
-            throw new IllegalArgumentException("Expected SensorTelemetry");
-        }
+    public void process(SensorTelemetry sensor) {
+        System.out.println("Processing sensor: " + sensor.getSensorId() +
+                " Temp: " + sensor.getTemperature());
+        // Perform analytics on sensor data
     }
 }
 
-// Transaction Processor - requires casting
-public class TransactionProcessor implements DataProcessor {
+// Transaction Processor - type-safe, no casting needed
+public class TransactionProcessor implements DataProcessor<FinancialTransaction> {
     @Override
-    public void process(Object data) {
-        if (data instanceof FinancialTransaction) {
-            FinancialTransaction transaction = (FinancialTransaction) data;
-            System.out.println("Processing transaction: " + transaction.getTransactionId() +
-                    " Amount: " + transaction.getAmount());
-            // Perform analytics on transaction data
-        } else {
-            throw new IllegalArgumentException("Expected FinancialTransaction");
-        }
+    public void process(FinancialTransaction transaction) {
+        System.out.println("Processing transaction: " + transaction.getTransactionId() +
+                " Amount: " + transaction.getAmount());
+        // Perform analytics on transaction data
     }
 }
 
-// Log Processor - requires casting
-public class LogProcessor implements DataProcessor {
+// Log Processor - type-safe, no casting needed
+public class LogProcessor implements DataProcessor<UserLog> {
     @Override
-    public void process(Object data) {
-        if (data instanceof UserLog) {
-            UserLog log = (UserLog) data;
-            System.out.println("Processing log: " + log.getUserId() +
-                    " Action: " + log.getAction());
-            // Perform analytics on log data
-        } else {
-            throw new IllegalArgumentException("Expected UserLog");
-        }
+    public void process(UserLog log) {
+        System.out.println("Processing log: " + log.getUserId() +
+                " Action: " + log.getAction());
+        // Perform analytics on log data
     }
 }
