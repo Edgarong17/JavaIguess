@@ -1,0 +1,27 @@
+Why This Design Is Difficult to Maintain
+1. Massive Code Duplication
+
+Three nearly identical repository classes (SensorRepository, TransactionRepository, LogRepository) contain the same logic but handle different types
+Three buffer classes with identical implementations
+Every change to repository logic requires updates in three separate places
+2. Type Safety Problems
+
+Using Object eliminates compile-time type checking
+Extensive use of instanceof checks and explicit casting throughout processors and repositories
+Runtime errors occur when wrong data types are passed
+3. Lack of Scalability
+
+Adding a fourth data type requires creating four new classes: a new data model, processor, repository, and buffer
+The AnalyticsCoordinator becomes increasingly bloated with new fields and methods
+4. Maintenance Burden
+
+Bug fixes in repository or buffer logic must be replicated across three classes
+Testing requires separate test cases for each type-specific class
+Code reviews become tedious reviewing identical logic in different files
+5. Violates DRY Principle
+
+"Don't Repeat Yourself" is violated extensively
+The system screams for abstraction through generics, but the original design avoids it
+This design demonstrates why Generics exist in Java—to eliminate type-specific boilerplate while maintaining type safety.
+
+Now that you've seen the legacy design, consider: What patterns or principles could address these maintainability issues? (Reflect on this without me providing the solution yet.)
